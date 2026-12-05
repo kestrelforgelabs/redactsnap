@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RedactSnap — Free Privacy-First Screenshot Blur & Redaction Tool</title>
+  <meta name="description" content="Blur, pixelate, or blackout sensitive info in screenshots instantly. 100% client-side in your browser — your images never leave your device." />
+  <meta name="keywords" content="blur screenshot, redact screenshot, hide sensitive info image, pixelate image online, privacy screenshot tool" />
+  <meta property="og:title" content="RedactSnap — Privacy-First Screenshot Blur & Redaction" />
+  <meta property="og:description" content="Blur emails, API keys, and private data in screenshots in seconds. 100% local in your browser." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">■</span>
+        <span class="brand-name">RedactSnap</span>
+      </div>
+      <div class="privacy-pill" title="All image processing happens locally using HTML5 Canvas. Zero uploads.">
+        <span class="dot"></span> 100% Local &amp; Private — Zero Uploads
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Blur &amp; Redact Screenshots in Seconds</h1>
+      <p class="subtitle">Hide emails, API keys, names, and numbers before sharing. Everything runs locally in your browser.</p>
+    </section>
+
+    <section class="workspace" aria-label="Screenshot Redaction Editor">
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="tool-group" role="group" aria-label="Redaction tools">
+          <button class="tool-btn active" data-tool="pixelate" title="Pixelate / Blur area">
+            <span>▦</span> Blur
+          </button>
+          <button class="tool-btn" data-tool="blackout" title="Solid black redaction bar">
+            <span>■</span> Blackout
+          </button>
+          <button class="tool-btn" data-tool="highlight" title="Highlight area">
+            <span>🖍</span> Highlight
+          </button>
+          <button class="tool-btn" data-tool="box" title="Red callout box">
+            <span>▢</span> Box
+          </button>
+          <button class="auto-btn" id="autoRedactBtn" disabled title="Auto-detect and blur emails, API keys, and phone numbers locally">
+            <span>✨</span> Auto-Redact
+          </button>
+        </div>
+
+        <div class="tool-group controls-group">
+          <label class="slider-label" for="blurStrength">
+            Strength
+            <input type="range" id="blurStrength" min="6" max="32" value="14" />
+          </label>
+          <button class="action-btn" id="undoBtn" disabled title="Undo (Ctrl+Z)">Undo</button>
+          <button class="action-btn" id="redoBtn" disabled title="Redo (Ctrl+Y)">Redo</button>
+          <button class="action-btn" id="resetBtn" disabled title="Clear all redactions">Reset</button>
+        </div>
+
+        <div class="tool-group export-group">
+          <button class="action-btn" id="copyBtn" disabled>Copy PNG</button>
+          <button class="primary-btn" id="downloadBtn" disabled>Download PNG</button>
+        </div>
+      </div>
+
+      <!-- Dropzone / Canvas Stage -->
+      <div class="stage" id="stage">
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-icon">🖼️</div>
+          <h2>Drop a screenshot here, or press <kbd>Ctrl+V</kbd> / <kbd>⌘V</kbd></h2>
+          <p>PNG, JPG, or WebP — processed 100% on your device</p>
+          <div class="dropzone-actions">
+            <label class="primary-btn file-label">
+              Choose Image
+              <input type="file" id="fileInput" accept="image/*" hidden />
+            </label>
+            <button class="action-btn" id="sampleBtn" type="button">Try Sample Screenshot</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap hidden" id="canvasWrap">
+          <div class="canvas-hint" id="canvasHint">
+            Drag anywhere on the image to redact, or click <strong>✨ Auto-Redact</strong> to detect emails &amp; keys locally.
+          </div>
+          <div class="canvas-stage-inner">
+            <canvas id="editorCanvas"></canvas>
+            <div class="scan-overlay hidden" id="scanOverlay" aria-live="polite">
+              <div class="scan-beam"></div>
+              <div class="scan-status">
+                <span class="scan-spinner"></span>
+                <span id="scanText">Scanning locally... 0%</span>
+              </div>
+            </div>
+          </div>
+          <div class="canvas-footer">
+            <span id="imageMeta"></span>
+            <button class="link-btn" id="newImageBtn" type="button">Load another image</button>
+          </div>
+        </div>
+      </div>
+      <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- SEO & Trust Section -->
+    <section class="info-grid">
+      <div class="info-card">
+        <h3>Zero Server Uploads</h3>
+        <p>Unlike cloud editors, RedactSnap never sends your screenshots over the network. Your API keys, customer emails, and dashboards stay on your machine.</p>
+      </div>
+      <div class="info-card">
+        <h3>True Pixel Redaction</h3>
+        <p>Blur and blackout regions are permanently flattened into the exported PNG, so hidden text cannot be recovered from image layers.</p>
+      </div>
+      <div class="info-card">
+        <h3>Built for Fast Sharing</h3>
+        <p>Paste directly from your clipboard (<kbd>⌘V</kbd> / <kbd>Ctrl+V</kbd>), drag to redact, and copy the clean PNG straight back to Slack, GitHub, or docs.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 RedactSnap by KestrelForge Labs</span>
+      <span>100% Client-Side • No Tracking Cookies</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
