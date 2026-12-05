@@ -320,14 +320,14 @@
   }
 
   const SENSITIVE_PATTERNS = [
-    /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/, // Emails
-    /(sk_live_|sk_test_|pk_live_|ghp_|gho_|AIza|xoxb-|xoxp-)[A-Za-z0-9_-]{8,}/, // API keys
-    /\b(?:\d[ -]*?){13,16}\b/, // Card-like numbers
-    /(?:\+?\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}/, // Phone numbers
+    /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, // Emails
+    /^(sk_live_|sk_test_|pk_live_|ghp_|gho_|AIza|xoxb-|xoxp-)[A-Za-z0-9_-]{8,}$/, // API keys
+    /^(?:\d[ -]*?){13,16}$/, // Card-like numbers
+    /^(?:\+?\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}$/, // Phone numbers
   ];
 
   function isSensitiveText(text) {
-    const t = (text || '').trim();
+    const t = (text || '').trim().replace(/^[,.;:!?'"<>[\]{}]+|[,.;:!?'"<>[\]{}]+$/g, '');
     if (t.length < 5) return false;
     return SENSITIVE_PATTERNS.some((rx) => rx.test(t));
   }
