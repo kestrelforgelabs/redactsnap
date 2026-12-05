@@ -356,15 +356,47 @@
             }
           },
         });
-        const words = result?.data?.words || [];
-        cachedSensitiveBoxes = words
-          .filter((w) => isSensitiveText(w.text) && w.bbox)
-          .map((w) => ({
-            x: Math.max(0, w.bbox.x0 - pad),
-            y: Math.max(0, w.bbox.y0 - pad),
-            w: (w.bbox.x1 - w.bbox.x0) + pad * 2,
-            h: (w.bbox.y1 - w.bbox.y0) + pad * 2,
-          }));
+        const lines = result?.data?.lines || [];
+        const boxes = [];
+        const seen = new Set();
+
+        const addBox = (x0, y0, x1, y1) => {
+          const key = `${Math.round(x0 / 4)},${Math.round(y0 / 4)},${Math.round(x1 / 4)},${Math.round(y1 / 4)}`;
+          if (seen.has(key)) return;
+          seen.add(key);
+          boxes.push({
+            x: Math.max(0, x0 - pad),
+            y: Math.max(0, y0 - pad),
+            w: (x1 - x0) + pad * 2,
+            h: (y1 - y0) + pad * 2,
+          });
+        };
+
+        for (const line of lines) {
+          const words = (line.words || []).filter((w) => w.text && w.bbox);
+          for (let i = 0; i < words.length; i++) {
+            // Check 1-word to 4-word windows on the same line (catches dotted emails, spaced phones & cards)
+            for (let len = 4; len >= 1; len--) {
+              if (i + len > words.length) continue;
+              const slice = words.slice(i, i + len);
+              const joinedSpace = slice.map((w) => w.text.trim()).join(' ');
+              const joinedTight = slice.map((w) => w.text.trim()).join('');
+              const isMatch = len === 1
+                ? isSensitiveText(joinedSpace)
+                : (isSensitiveText(joinedSpace) || (joinedTight.includes('@') && isSensitiveText(joinedTight)));
+              if (isMatch) {
+                const x0 = Math.min(...slice.map((w) => w.bbox.x0));
+                const y0 = Math.min(...slice.map((w) => w.bbox.y0));
+                const x1 = Math.max(...slice.map((w) => w.bbox.x1));
+                const y1 = Math.max(...slice.map((w) => w.bbox.y1));
+                addBox(x0, y0, x1, y1);
+                i += len - 1;
+                break;
+              }
+            }
+          }
+        }
+        cachedSensitiveBoxes = boxes;
       }
 
       if (cachedSensitiveBoxes.length > 0) {
