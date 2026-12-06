@@ -65,6 +65,34 @@ body {
   font-size: 1.2rem;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chrome-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid transparent;
+  padding: 6px 13px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.chrome-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
 .privacy-pill {
   display: inline-flex;
   align-items: center;
